@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Beautiful Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fdf2f8 0%, #ffe4e6 100%);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 2.5rem;
+            color: #9d174d;
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeInDown 0.8s forwards;
+        }
+        
+        .header p {
+            color: #be185d;
+            font-size: 1.2rem;
+            opacity: 0;
+            animation: fadeIn 0.8s 0.3s forwards;
+        }
+        
+        .slideshow {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 30px;
+            height: 600px; /* Fixed height for consistency, but responsive */
+        }
+        
+        .slide {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.7s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide.exit {
+            opacity: 0;
+            transform: translateX(-100px);
+        }
+        
+        .slide-image {
+            width: 100%;
+            flex: 0 0 450px; /* Flexible but with base height */
+            background: linear-gradient(to right, #fecdd3, #fbcfe8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .slide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .slide-content {
+            flex: 1;
+            padding: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .date-badge {
+            display: inline-block;
+            color: #be185d;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background-color: #fdf2f8;
+            padding: 6px 15px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            align-self: center;
+        }
+        
+        .slide-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #831843;
+            margin-bottom: 12px;
+        }
+        
+        .slide-description {
+            color: #6b7280;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 50%;
+            padding: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-btn:hover {
+            background: white;
+        }
+        
+        .prev-btn {
+            left: 15px;
+        }
+        
+        .next-btn {
+            right: 15px;
+        }
+        
+        .nav-btn svg {
+            width: 24px;
+            height: 24px;
+            color: #9d174d;
+        }
+        
+        .indicators {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #d1d5db;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator.active {
+            background-color: #9d174d;
+            transform: scale(1.2);
+        }
+        
+        .indicator:hover {
+            background-color: #f472b6;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #be185d;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s 1s forwards;
+        }
+        
+        @keyframes fadeInDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .slideshow {
+                height: 500px;
+            }
+            
+            .slide-image {
+                flex: 0 0 350px;
+            }
+            
+            .slide-title {
+                font-size: 1.5rem;
+            }
+            
+            .footer {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .slideshow {
+                height: 450px;
+            }
+            
+            .slide-image {
+                flex: 0 0 280px;
+            }
+            
+            .slide-title {
+                font-size: 1.3rem;
+            }
+            
+            .slide-description {
+                font-size: 1rem;
+            }
+            
+            .footer {
+                font-size: 1rem;
+            }
+            
+            .nav-btn {
+                padding: 8px;
+            }
+            
+            .nav-btn svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Our Beautiful Journey</h1>
+            <p>One Year of Wonderful Memories</p>
+        </div>
+        
+        <div class="slideshow">
+            <!-- Slides will be inserted here by JavaScript -->
+        </div>
+        
+        <div class="indicators">
+            <!-- Indicators will be inserted here by JavaScript -->
+        </div>
+        
+        <button class="nav-btn prev-btn" aria-label="Previous memory">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+        </button>
+        
+        <button class="nav-btn next-btn" aria-label="Next memory">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+        
+        <div class="footer">
+            <p>To my love, every moment with you is my favorite memory. 💕</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Your memories data - customize these with your own descriptions and image URLs!
+            const memories = [
+                {
+                    title: "The First Conversation",
+                    date: "One Year Ago",
+                    description: "When our beautiful journey began with that first hello",
+                    image: "https://via.placeholder.com/800x450/FFB6C1/FFFFFF?text=First+Conversation"
+                },
+                {
+                    title: "First Time We Met",
+                    date: "11 Months Ago",
+                    description: "That nervous excitement when we first saw each other in person",
+                    image: "https://via.placeholder.com/800x450/FFB6C1/FFFFFF?text=First+Meeting"
+                },
+                {
+                    title: "First Date",
+                    date: "10 Months Ago",
+                    description: "Coffee turned into hours of conversation that flew by",
+                    image: "https://via.placeholder.com/800x450/FFB6C1/FFFFFF?text=First+Date"
+                },
+                {
+                    title: "First Time Holding Hands",
+                    date: "9 Months Ago",
+                    description: "That electric feeling when our fingers first intertwined",
+                    image: "https://via.placeholder.com/800x450/FFB6C1/FFFFFF?text=Holding+Hands"
+                },
+                {
+                    title: "First Movie Night",
+                    date: "8 Months Ago",
+                    description: "Cuddled up sharing popcorn and stealing glances",
+                    image: "https://via.placeholder.com/800x450/FFB6C1/FFFFFF?text=Movie+Night"
+                },
+                {
+                    title: "Our First Adventure",
+                    date: "7 Months Ago",
+                    description: "Exploring new places together, making memories at every turn",
+                    image: "https://via.placeholder.com/800x450/FFB6C1/FFFFFF?text=First+Adventure"
+                },
+                {
+                    title: "Six Months Together",
+                    date: "Today",
+                    description: "Half a year of growing, learning, and loving together",
+                    image: "https://via.placeholder.com/800x450/FFB6C1/FFFFFF?text=Six+Months"
+                }
+            ];
+            
+            let currentSlide = 0;
+            let autoPlay = true;
+            let slideshowInterval;
+            
+            const slideshowElement = document.querySelector('.slideshow');
+            const indicatorsElement = document.querySelector('.indicators');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            
+            // Initialize the slideshow
+            function initSlideshow() {
+                // Clear existing content
+                slideshowElement.innerHTML = '';
+                indicatorsElement.innerHTML = '';
+                
+                // Create slides and indicators
+                memories.forEach((memory, index) => {
+                    // Create slide
+                    const slide = document.createElement('div');
+                    slide.className = `slide ${index === 0 ? 'active' : ''}`;
+                    slide.innerHTML = `
+                        <div class="slide-image">
+                            <img src="${memory.image}" alt="Romantic moment of ${memory.title.toLowerCase()}" onload="this.style.opacity=1" />
+                        </div>
+                        <div class="slide-content">
+                            <div class="date-badge">${memory.date}</div>
+                            <h2 class="slide-title">${memory.title}</h2>
+                            <p class="slide-description">${memory.description}</p>
+                        </div>
+                    `;
+                    slideshowElement.appendChild(slide);
+                    
+                    // Create indicator
+                    const indicator = document.createElement('div');
+                    indicator.className = `indicator ${index === 0 ? 'active' : ''}`;
+                    indicator.addEventListener('click', () => goToSlide(index));
+                    indicatorsElement.appendChild(indicator);
+                });
+                
+                // Start autoplay
+                startAutoPlay();
+            }
+            
+            // Start autoplay
+            function startAutoPlay() {
+                if (slideshowInterval) clearInterval(slideshowInterval);
+                
+                slideshowInterval = setInterval(() => {
+                    if (autoPlay) {
+                        nextSlide();
+                    }
+                }, 5000);
+            }
+            
+            // Go to specific slide
+            function goToSlide(index) {
+                // Update current slide
+                currentSlide = index;
+                
+                // Update slides
+                const slides = document.querySelectorAll('.slide');
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active', 'exit');
+                    if (i === index) {
+                        slide.classList.add('active');
+                    } else if (i < index) {
+                        slide.classList.add('exit');
+                    }
+                });
+                
+                // Update indicators
+                const indicators = document.querySelectorAll('.indicator');
+                indicators.forEach((indicator, i) => {
+                    indicator.classList.toggle('active', i === index);
+                });
+                
+                // Pause autoplay temporarily
+                autoPlay = false;
+                setTimeout(() => {
+                    autoPlay = true;
+                    startAutoPlay();
+                }, 10000);
+            }
+            
+            // Next slide
+            function nextSlide() {
+                const nextIndex = (currentSlide + 1) % memories.length;
+                goToSlide(nextIndex);
+            }
+            
+            // Previous slide
+            function prevSlide() {
+                const prevIndex = (currentSlide - 1 + memories.length) % memories.length;
+                goToSlide(prevIndex);
+            }
+            
+            // Event listeners
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+            
+            // Keyboard navigation (bonus!)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') prevSlide();
+                if (e.key === 'ArrowRight') nextSlide();
+            });
+            
+            // Initialize the slideshow
+            initSlideshow();
+        });
+    </script>
+</body>
+</html>
